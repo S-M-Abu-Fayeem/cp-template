@@ -82,21 +82,3 @@ void solve() {
 }
 
 
-
-
-int32_t main() {
-	//fast()
-#ifndef ONLINE_JUDGE
-	freopen("error.txt","w",stderr);
-#endif
-
-
-	int t=1;
-	for(int ca =  1; ca <= t ; ca++) {
-		//cout << "Case #"<<ca<<": ";
-		//debug(ca);
-		//cout << ca << endl;
-		solve();
-		//cout << "\n"; 
-	}
-}
