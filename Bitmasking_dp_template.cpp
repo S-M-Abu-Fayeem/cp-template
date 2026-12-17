@@ -1,88 +1,8 @@
-/*
- ============================================================================
-   BITMASK DP TEMPLATE — learned by solving one problem
- ============================================================================
 
-   PROBLEM: Elevator Rides  (CSES 1653, https://cses.fi/problemset/task/1653)
-   ----------------------------------------------------------------------------
-   There are n people who want to reach the top floor of a building.
-   The elevator can carry at most x total weight in one ride.
-   Person i has weight w[i].
-   What is the MINIMUM number of rides needed to take everyone up?
-
-   Input
-     First line : n x          (1 <= n <= 20, 1 <= x <= 1e9)
-     Second line: w1 w2 ... wn (1 <= wi <= x)
-   Output
-     One integer: the minimum number of rides.
-
-   Example
-     Input:
-       4 10
-       4 8 6 1
-     Output:
-       2
-     (Ride 1: 4 + 6 = 10, Ride 2: 8 + 1 = 9)
-
- ============================================================================
-   SOLUTION IDEA
- ============================================================================
-   Why bitmask?  n <= 20 is the BIG HINT. 2^20 ~ 1e6 subsets, so we can
-   afford a DP over every subset of people.
-
-   A "mask" is an integer whose bits say which people are already up:
-       bit i = 1  ->  person i has already ridden
-       mask = 0b0101 -> persons 0 and 2 are up
-
-   STATE
-     dp[mask] = { rides, last }
-       rides = minimum number of rides used to bring up exactly the set "mask"
-       last  = weight in the CURRENT (last) ride, as small as possible
-               (a lighter last ride leaves more room for the next person)
-
-   Comparing two states: fewer rides is better; if equal, smaller "last".
-   std::pair compares exactly like that, so we just use min().
-
-   TRANSITION  (add person i who is NOT in mask yet)
-     if last + w[i] <= x   ->  same ride:  {rides, last + w[i]}
-     else                  ->  new ride :  {rides + 1, w[i]}
-     dp[mask | (1<<i)] = min(dp[mask | (1<<i)], that)
-
-   BASE
-     dp[0] = {1, 0}   // "1 ride started, 0 weight inside" (avoids a special case)
-
-   ANSWER
-     dp[(1<<n) - 1].first     // all bits set = everybody is up
-
-   ORDER
-     mask | (1<<i) is always BIGGER than mask, so a simple loop
-     mask = 0 .. 2^n - 1 processes every state before it is used.
-
-   COMPLEXITY: O(2^n * n) time, O(2^n) memory  ->  ~2e7 ops for n = 20.
- ============================================================================
-*/
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 
-// ============================================================================
-// PART 1: BIT OPERATIONS CHEAT SHEET (use these in any bitmask problem)
-// ============================================================================
-//   (mask >> i) & 1        -> is bit i set?  (is item i in the set?)
-//   mask | (1 << i)        -> add item i
-//   mask & ~(1 << i)       -> remove item i
-//   mask ^ (1 << i)        -> toggle item i
-//   (1 << n) - 1           -> full set {0, 1, ..., n-1}
-//   __builtin_popcount(m)  -> number of items in the set  (popcountll for long long)
-//   __builtin_ctz(m)       -> index of the lowest set bit (m != 0)
-//   m & -m                 -> value of the lowest set bit
-//   m & (m - 1)            -> remove the lowest set bit
-//   (a & b) == a           -> a is a subset of b
-//   Use 1LL << i when i can be >= 31.
-
-// ============================================================================
-// PART 2: SOLUTION OF THE PROBLEM
-// ============================================================================
 int solveElevator(int n, ll x, const vector<ll>& w) {
     int FULL = (1 << n) - 1;
     // dp[mask] = {rides, weight of the last ride}
