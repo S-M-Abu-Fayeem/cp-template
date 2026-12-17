@@ -2,72 +2,7 @@
  
 using namespace std;
  
-#define p_vec(a) for(int i = 0 ; i < a.size(); i++) { cout <<a[i] << " ";}  cout << endl;
-#define sort(a) sort(a.begin(),a.end());
-#define rsort(a) sort(a.rbegin(),a.end());
-#define rep(tt,st,n) for(int tt = st ; tt < n; tt++)
-#define per(tt,st,n) for(int tt = st; tt >= n; tt--)
-#define lb(a,x) lower_bound(a.begin(),a.end(),x);
-#define ub(a,x) upper_bound(a.begin(),a.end(),x);
-#define all(a) a.begin(),a.end();
-#define max_ele(a) *max_element(a.begin(),a.end());
-#define min_ele(a) *min_element(a.begin(),a.end());
-//data structure
-#define vi vector<int> 
-#define vvi vector<vi>
-#define vll vector<ll>
-#define vvll vector<vll>
-#define pi pair<int,int>
-#define pll pair<ll,ll>
-#define vpi vector<pi>
-#define vvpi vector<vpi>
-#define ff first
-#define ss second
-#define pb(a) push_back(a);
- 
-typedef long long ll;
-typedef unsigned long long ull;
-typedef long double lld;
- 
-//debug
-#ifndef ONLINE_JUDGE
-#define debug(x) cerr << #x <<" "; _print(x); cerr << endl;
-#else
-#define debug(x)
-#endif
- 
-void _print(ll t) {cerr << t;}
-void _print(int t) {cerr << t;}
-void _print(string t) {cerr << t;}
-void _print(char t) {cerr << t;}
-void _print(lld t) {cerr << t;}
-void _print(double t) {cerr << t;}
-void _print(ull t) {cerr << t;}
- 
-template <class T, class V> void _print(pair <T, V> p);
-template <class T> void _print(vector <T> v);
-template <class T> void _print(set <T> v);
-template <class T, class V> void _print(map <T, V> v);
-template <class T> void _print(multiset <T> v);
-template <class T, class V> void _print(pair <T, V> p) {cerr << "{"; _print(p.ff); cerr << ","; _print(p.ss); cerr << "}";}
-template <class T> void _print(vector <T> v) {cerr << "[ "; for (T i : v) {_print(i); cerr << " ";} cerr << "]";}
-template <class T> void _print(set <T> v) {cerr << "[ "; for (T i : v) {_print(i); cerr << " ";} cerr << "]";}
-template <class T> void _print(multiset <T> v) {cerr << "[ "; for (T i : v) {_print(i); cerr << " ";} cerr << "]";}
-template <class T, class V> void _print(map <T, V> v) {cerr << "[ "; for (auto i : v) {_print(i); cerr << " ";} cerr << "]";}
- 
- 
- 
-//bit_manupulation
-#define checkbit(x,n) (x&(1LL<<n))
-#define setbit(x,n) (x=(x|(1LL<<n)))
-#define resetbit(x,n) (x=(x&(~(1LL<<n))))
-#define pow2(i) (1LL<<i)
- 
-#define fast() ios_base::sync_with_stdio(false); cin.tie(NULL);
- 
-template<typename T> void read(T&a){for(auto&e:a)cin>>e;}
-template<typename T> void write(T a){for(auto e:a)cout<<e<<" ";cout<<endl;}
- 
+
 // ------------------------------------------------------------//
 const ll INF = 1e18;
 int n;
@@ -187,22 +122,3 @@ void solve() {
 	find_min_cut_vertices(1);
 }
  
- 
- 
- 
-int32_t main() {
-	//fast()
-#ifndef ONLINE_JUDGE
-	freopen("error.txt","w",stderr);
-#endif
- 
- 
-	int t; t = 1;
-	for(int ca =  1; ca <= t ; ca++) {
-		//cout << "Case #"<<ca<<": ";
-		//debug(ca);
-		//cout << ca << endl;
-		solve();
-		//cout << "\n"; 
-	}
-}
